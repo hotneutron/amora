@@ -1,0 +1,40 @@
+{
+  "generation": "v1",
+  "revision": 1,
+  "aliases": [
+    "TPU v1"
+  ],
+  "runtime_aliases": [],
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/1704.04760",
+      "role": "original ASIC architecture"
+    }
+  ],
+  "facts": {
+    "matrix_tile": {
+      "value": [
+        256,
+        256
+      ],
+      "scope": "legacy INT8 matrix unit",
+      "source": "https://arxiv.org/pdf/1704.04760",
+      "evidence": "published_fact"
+    },
+    "typical_path_width_bytes": {
+      "value": 256,
+      "scope": "legacy on-die internal paths",
+      "source": "https://arxiv.org/pdf/1704.04760",
+      "evidence": "published_fact"
+    },
+    "weight_tile_shift_cycles": {
+      "value": 256,
+      "scope": "legacy 64 KiB weight tile",
+      "source": "https://arxiv.org/pdf/1704.04760",
+      "evidence": "published_fact"
+    }
+  },
+  "policy": {
+    "hardware_qualification": "independent exact-target witness required"
+  }
+}

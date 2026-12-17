@@ -1,0 +1,64 @@
+{
+  "generation": "v4i",
+  "revision": 1,
+  "aliases": [
+    "TPU v4i",
+    "TPU v4 lite"
+  ],
+  "runtime_aliases": [
+    "TPU v4 lite",
+    "v4i",
+    "TPU v4i"
+  ],
+  "sources": [
+    {
+      "url": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "role": "inference SKU and on-chip interconnect"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "role": "JAX static profile and device names"
+    }
+  ],
+  "facts": {
+    "physical_tensorcores_per_chip": {
+      "value": 1,
+      "scope": "chip",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    },
+    "num_mxus_per_tensorcore": {
+      "value": 4,
+      "scope": "TensorCore",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    },
+    "mxu_column_size": {
+      "value": 128,
+      "scope": "MXU",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    },
+    "oci_group_count": {
+      "value": 4,
+      "scope": "chip",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    },
+    "oci_group_width_bytes": {
+      "value": 128,
+      "scope": "OCI memory group",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    },
+    "dma_native_word_bytes": {
+      "value": 512,
+      "scope": "TensorCore DMA",
+      "source": "https://doi.org/10.1109/ISCA52012.2021.00010",
+      "evidence": "published_fact"
+    }
+  },
+  "policy": {
+    "hardware_qualification": "independent exact-target witness required"
+  }
+}

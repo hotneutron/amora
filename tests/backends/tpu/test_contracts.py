@@ -13,10 +13,20 @@ from amora.backends.tpu.runner import drain, time_program
 
 
 def test_generation_variants_and_unknown():
-    assert set(profiles()) == {"v2", "v3", "v4", "v5e", "v5p", "v6e", "tpu7x"}
+    legacy = {"v2", "v3", "v4", "v5e", "v5p", "v6e", "tpu7x"}
+    assert set(profiles()) == legacy | {"v1", "v4i", "8t", "8i", "8tx", "8i-max"}
     for name, profile in profiles().items():
-        assert resolve_profile(profile["aliases"][0])["generation"] == name
-        assert profile["sources"] and profile["facts"]["matrix_tile"]["value"] is None
+        assert resolve_profile(None, name)["generation"] == name
+        assert profile["sources"] and profile["facts"]
+        if name in legacy:
+            assert resolve_profile(profile["aliases"][0])["generation"] == name
+            assert profile["facts"]["matrix_tile"]["value"] is None
+    for name in ("v1", "8tx", "8i-max"):
+        assert resolve_profile(name, name)["observed_generation"] is None
+        assert resolve_profile(name)["generation"] == "unknown"
+    assert resolve_profile("TPU v4 lite")["observed_generation"] == "v4i"
+    assert resolve_profile("TPU8t")["observed_generation"] == "8t"
+    assert resolve_profile("TPU8i")["observed_generation"] == "8i"
     assert resolve_profile("TPU v5e")["generation"] != resolve_profile("TPU v5p")["generation"]
     assert resolve_profile("TPU v99")["generation"] == "unknown"
     assert resolve_profile("Trillium")["generation"] == "v6e"
