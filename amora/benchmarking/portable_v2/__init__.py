@@ -1,1 +1,1 @@
-"""Correctness-only accelerator qualification for frozen Portable-core V2 cases."""
+"""Portable V2 device qualification, simulator campaigns and reporting."""

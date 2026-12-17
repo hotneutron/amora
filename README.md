@@ -35,6 +35,28 @@ section with the shared backend capability snapshot and a `results`
 list whose `tool_context` entries reference that snapshot rather than
 duplicating it.
 
+## Simulator source checkouts
+
+FlashGPU-Sim and GCoM are pinned Git submodules. Install them only when working
+with the simulator backends; ordinary probe listing and CPU checks do not need
+them. From the Amora repository root:
+
+```bash
+git submodule update --init --recursive -- extern/FlashGPU-Sim extern/GCoM
+export GCOM_ROOT="$PWD/extern/GCoM/simulator-remodeled"
+```
+
+| Simulator | Source path | Amora setup |
+| --- | --- | --- |
+| FlashGPU-Sim | `extern/FlashGPU-Sim` | Pass `--sim-root "$PWD/extern/FlashGPU-Sim"` to the FlashGPU build and run commands. |
+| GCoM | `extern/GCoM` | Set `GCOM_ROOT` to its `simulator-remodeled` subdirectory, not the Git checkout root. |
+
+Initializing the submodules fetches source, not built binaries or the CUDA
+Toolkit. Existing standalone simulator checkouts still work when passed
+explicitly. See [FlashGPU feature validation](docs/development/261120-2155-flashgpu-feature-validation.md)
+and [GCoM Portable-core V2 validation](docs/development/261125-1925-portable-core-v2-gcom-validation.md)
+for build, toolchain, and run requirements.
+
 ## Probes
 
 | probe_id | status |
@@ -206,3 +228,9 @@ handoff. This path is separate from CUDA-template classification and detail runs
 - `amora/schemas/` — `ProbeResult` and evidence enums
 - `.plan/` — design notes and methodology
 - `docs/` — vendor research and developer guides
+- `extern/` — optional pinned simulator submodules
+
+## Revision History
+
+- 2026-12-17T00:34:37Z: Documented how to initialize the pinned simulator source
+  checkouts and pass the correct roots to Amora.
