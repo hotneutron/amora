@@ -1,3 +1,9 @@
 [submodule "benchmarks/MLPerf"]
 	path = benchmarks/MLPerf
 	url = https://github.com/mlcommons/inference.git
+[submodule "extern/FlashGPU-Sim"]
+	path = extern/FlashGPU-Sim
+	url = https://github.com/FlashGPU-Sim/FlashGPU-Sim.git
+[submodule "extern/GCoM"]
+	path = extern/GCoM
+	url = https://github.com/hotneutron/modern-gpu-simulator-micro-2025.git
