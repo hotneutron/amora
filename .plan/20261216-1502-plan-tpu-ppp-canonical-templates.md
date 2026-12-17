@@ -89,10 +89,15 @@ commit and push, then create Pull Request to merge tpu branch to main on github
 rebase our tpu on to github's tpu branch
 ```
 
+```text
+PR #5 merged. Now rebase tpu to current main. then create PR.
+```
+
 ## Revision History
 
 | Revision | UTC timestamp | Change |
 |---|---|---|
+| r4 | 2026-12-17T00:51:47Z | Recorded the TPU-only PR scope after PR #5 merged; replayed the local TPU patches on GitHub main without reintroducing the simulator changes. |
 | r3 | 2026-12-17T00:08:00Z | Recorded the requested GitHub publication and rebase scope. |
 | r2 | 2026-12-16T23:27:36Z | Recorded the nine template realizations, CLI and wheel checks, CPU/oracle and offline TPU7x lowering results, and the unqualified native boundary. |
 | r1 | 2026-12-16T23:05:50Z | Persisted the approved implementation plan and the CUDA/TPU verification boundary. |

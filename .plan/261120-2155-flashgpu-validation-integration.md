@@ -22,9 +22,9 @@ read amora's readme and docs for the best code layout
 
 ## Layout decision and source inputs
 
-Read [Amora README](../README.md), [repository rules](../RULES.md),
-[probe development](../docs/development/nvidia-baseline-probes.md), and the
-existing NVIDIA/GCoM runners and measurement contracts.
+Read [Amora README](../README.md), the then-current repository rules
+(now [AGENTS.md](../AGENTS.md)), [probe development](../docs/development/nvidia-baseline-probes.md),
+and the existing NVIDIA/GCoM runners and measurement contracts.
 
 Use `amora/probes/nvidia/feature_validation/` for independent NVIDIA kernels,
 semantic contracts and reference extraction. Use
@@ -68,6 +68,7 @@ The H100 comparison's raw evidence belongs to the invoking project's ignored
 
 ## Revision History
 
+- 2026-12-17T00:51:47Z: Linked the current repository guidance after retiring the legacy rules file.
 - 2026-11-20 21:55 -0800: Recorded documentation inputs, ownership decision, migration and verification.
 - 2026-11-20 23:11 -0800: Updated invoking-project evidence examples to its Git-ignored local_artifacts directory.
 - 2026-11-20 23:15 -0800: Extended the adapter for stock standalone timing programs and verified the new behavior together with existing CLI checks (16 passing tests).
