@@ -1,0 +1,31 @@
+{
+  "generation": "8tx",
+  "revision": 1,
+  "aliases": [
+    "TPU 8tx"
+  ],
+  "runtime_aliases": [],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "role": "package and fabric disclosure; not a PJRT identity"
+    }
+  ],
+  "facts": {
+    "shared_silicon_with": {
+      "value": "8t",
+      "scope": "silicon only",
+      "source": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "evidence": "published_fact"
+    },
+    "fabric_topology": {
+      "value": "Boardfly",
+      "scope": "system topology",
+      "source": "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "evidence": "published_fact"
+    }
+  },
+  "policy": {
+    "hardware_qualification": "independent exact-target witness required"
+  }
+}

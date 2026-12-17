@@ -66,7 +66,7 @@ def discover_in_process(device="tpu:0", profile=None):
         record = {"id": item.id, "name": item.device_kind, "kind": item.device_kind,
                   "process_index": item.process_index,
                   "addressable": item in local}
-        for key in ("coords", "core_on_chip"):
+        for key in ("coords", "core_on_chip", "num_cores"):
             value = getattr(item, key, None)
             if value is not None:
                 record[key] = list(value) if isinstance(value, tuple) else value
@@ -89,7 +89,7 @@ def discover_in_process(device="tpu:0", profile=None):
                   "TPU_TOPOLOGY_ALT", "TPU_TOPOLOGY_WRAP", "TPU_LOG_DIR")
                   if key in os.environ}}
     # Allocator usage is an observation, not part of stable target configuration identity.
-    stable = {**target, "devices": [{k: v for k, v in d.items() if k != "memory_stats"}
+    stable = {**target, "devices": [{k: v for k, v in d.items() if k not in ("memory_stats", "num_cores")}
                                     for d in records]}
     target["target_config_digest"] = digest(stable)
     return {"backend": "tpu_jax", "status": "ok", "runtime_available": True,

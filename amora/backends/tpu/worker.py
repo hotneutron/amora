@@ -52,7 +52,7 @@ def run_worker(action, payload, timeout=120):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=("discover", "measure"))
+    parser.add_argument("action", choices=("discover", "measure", "measure_microarch"))
     parser.add_argument("request", type=Path)
     parser.add_argument("response", type=Path)
     args = parser.parse_args()
@@ -61,6 +61,9 @@ def main():
         if args.action == "discover":
             from .capabilities import discover_in_process
             result = discover_in_process(**payload)
+        elif args.action == "measure_microarch":
+            from .microarch import execute_in_process
+            result = execute_in_process(**payload)
         else:
             from .measurement import execute_in_process
             result = execute_in_process(**payload)

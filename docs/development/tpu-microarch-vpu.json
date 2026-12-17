@@ -1,0 +1,14 @@
+{
+  "kind": "microarch",
+  "schema_version": 1,
+  "recipe_id": "ironwood-vpu-pilot",
+  "sku": "tpu7x",
+  "device": "tpu:0",
+  "seed": 20261204,
+  "capture_trace": true,
+  "cases": [
+    {"finding_id": "PV-PLACEMENT", "case": "placement"},
+    {"finding_id": "PV-VPU-LAYOUT", "case": "vpu-layout", "tile": [8, 128]},
+    {"finding_id": "BB-VPU", "case": "vpu-chain", "tile": [8, 128], "groups": [32, 64, 128], "holdout": 96}
+  ]
+}

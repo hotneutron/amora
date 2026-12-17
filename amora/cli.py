@@ -582,7 +582,12 @@ def _cmd_tpu(args: argparse.Namespace) -> int:
     from amora.backends.tpu.capabilities import discover_capabilities
     from amora.probes.tpu.baseline import PROBES, list_probes
     if args.command == "list":
-        _print_json({"probes": list_probes()})
+        from amora.probes.tpu.microarch import list_methods
+        _print_json({"probes": list_probes(), "microarchitecture": list_methods()})
+        return 0
+    if args.command == "microarch-coverage":
+        from amora.probes.tpu.microarch import coverage
+        _print_json(coverage(args.sku, args.finding))
         return 0
     if args.command == "inspect-capabilities":
         _print_json(discover_capabilities(args.device, args.profile, args.timeout))
@@ -599,6 +604,25 @@ def _cmd_tpu(args: argparse.Namespace) -> int:
         return 0
     from amora.backends.tpu.measurement import execute_recipe, load_recipe
     if args.command == "measure":
+        submitted = json.loads(args.recipe.read_text())
+        candidate = submitted.get("recipe", submitted) if isinstance(submitted, dict) else submitted
+        if isinstance(candidate, dict) and candidate.get("kind") == "microarch":
+            from amora.backends.tpu.microarch import execute_recipe as execute_microarch
+            from amora.backends.tpu.microarch_recipe import freeze_recipe, read_recipe
+            if args.device is not None or args.profile is not None:
+                raise ValueError("microarch target and device must be bound in the recipe, not overridden")
+            recipe = read_recipe(args.recipe)
+            if args.dry_run:
+                _print_json(freeze_recipe(recipe))
+                return 0
+            directory, manifest = execute_microarch(recipe, args.out_root or "out/tpu/microarch",
+                                                    args.run_id, args.timeout)
+            _print_json({"run_dir": str(directory), "manifest": str(directory / "manifest.json"),
+                         "status": manifest["status"], "reason": manifest.get("reason"),
+                         "run_digest": manifest["run_digest"]})
+            return 0 if manifest["status"] == "passed" else 1
+        if args.dry_run:
+            raise ValueError("--dry-run currently supports only microarch recipes")
         recipe = load_recipe(args.recipe)
         if args.device is not None:
             recipe["device"] = args.device
@@ -609,7 +633,7 @@ def _cmd_tpu(args: argparse.Namespace) -> int:
         recipe = {"schema_version": 1, "recipe_id": "tpu-probes-v1",
                   "device": args.device, "architecture_profile": args.profile,
                   "cases": [{"probe_id": name} for name in selected]}
-    directory, manifest = execute_recipe(recipe, args.out_root, args.run_id, args.timeout)
+    directory, manifest = execute_recipe(recipe, args.out_root or "out/tpu", args.run_id, args.timeout)
     if getattr(args, "output", None) and (directory / "report.json").exists():
         destination = Path(args.output)
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -628,6 +652,11 @@ def build_parser() -> argparse.ArgumentParser:
     tpu_sub = tpu_parser.add_subparsers(dest="command")
     tpu_list = tpu_sub.add_parser("list")
     tpu_list.set_defaults(func=_cmd_tpu)
+    from amora.probes.tpu.microarch import METHODS, SKUS
+    tpu_coverage = tpu_sub.add_parser("microarch-coverage")
+    tpu_coverage.add_argument("--sku", choices=SKUS)
+    tpu_coverage.add_argument("--finding", choices=tuple(METHODS))
+    tpu_coverage.set_defaults(func=_cmd_tpu)
     tpu_caps = tpu_sub.add_parser("inspect-capabilities")
     tpu_caps.add_argument("--device", default="tpu:0")
     tpu_caps.add_argument("--profile", default=None)
@@ -641,10 +670,11 @@ def build_parser() -> argparse.ArgumentParser:
     tpu_run.add_argument("--output")
     tpu_measure = tpu_sub.add_parser("measure")
     tpu_measure.add_argument("--recipe", type=Path, required=True)
+    tpu_measure.add_argument("--dry-run", action="store_true", help="validate and freeze a microarch recipe without opening devices")
     for command in (tpu_run, tpu_measure):
         command.add_argument("--device", default="tpu:0" if command is tpu_run else None)
         command.add_argument("--profile", default=None)
-        command.add_argument("--out-root", default="out/tpu")
+        command.add_argument("--out-root")
         command.add_argument("--run-id")
         command.add_argument("--timeout", type=float, default=900)
         command.set_defaults(func=_cmd_tpu)

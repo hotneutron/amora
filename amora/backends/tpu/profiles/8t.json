@@ -1,0 +1,87 @@
+{
+  "generation": "8t",
+  "revision": 1,
+  "aliases": [
+    "TPU 8t"
+  ],
+  "runtime_aliases": [
+    "TPU8t",
+    "8t"
+  ],
+  "sources": [
+    {
+      "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "role": "chip and fabric disclosures"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "role": "JAX static profile and device names"
+    }
+  ],
+  "facts": {
+    "physical_tensorcores_per_chip": {
+      "value": 1,
+      "scope": "chip",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "num_mxus_per_tensorcore": {
+      "value": 2,
+      "scope": "TensorCore",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "mxu_column_size": {
+      "value": 256,
+      "scope": "MXU columns only",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "num_lanes": {
+      "value": 128,
+      "scope": "TensorCore",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "num_sublanes": {
+      "value": 16,
+      "scope": "TensorCore",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "vmem_capacity_bytes_per_tensorcore": {
+      "value": 134217728,
+      "scope": "TensorCore",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata"
+    },
+    "num_accumulators": {
+      "value": 256,
+      "scope": "per MXU",
+      "source": "https://raw.githubusercontent.com/jax-ml/jax/dc4af684446e65ee98eee8090e1ff6f8211473fb/jax/_src/tpu_info.py",
+      "evidence": "compiler_metadata",
+      "tentative": true
+    },
+    "hbm_capacity_label_gb": {
+      "value": 216,
+      "scope": "chip, label as published",
+      "source": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "evidence": "published_fact"
+    },
+    "hbm_bandwidth_gbps": {
+      "value": 6528,
+      "scope": "chip, GB/s",
+      "source": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "evidence": "published_fact"
+    },
+    "fabric_topology": {
+      "value": "3D torus",
+      "scope": "system topology",
+      "source": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+      "evidence": "published_fact"
+    }
+  },
+  "policy": {
+    "hardware_qualification": "independent exact-target witness required"
+  }
+}
