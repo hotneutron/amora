@@ -111,3 +111,7 @@ class Target:
                 return tuple(map(host, out)), {n.id: tuple(map(host, trace[n.id])) for n in case.program.nodes}
 
         return run, {"lowering": "eager", "ir": "not_available", "native_executable_sha256": "not_available"}
+
+
+# Standalone CUDA program realization retained alongside device qualification.
+from .portable_cuda_v2 import FLAGS, SOURCE, build_driver, pilot_indices, run_group
